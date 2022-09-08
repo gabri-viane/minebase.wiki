@@ -3,7 +3,7 @@
 The effects are stored in `minebase.effects.list` but they can be also found in `minebase.m.effects`.
 Here is an example of an effect:
 
-```lua
+```Lua
 minebase.effects.list = {
  slowness = {
         id = 1,
@@ -21,7 +21,7 @@ minebase.effects.list = {
 }
 ```
 Then these two methods are added to the effect to enable its functionalities:
-```lua
+```Lua
 function minebase.effects.list.slowness:exec_effect(player, id_amplifier)
     local amplifier = self.amplifiers[id_amplifier or 1] or self.amplifiers[1];
     minebase.effects.players[player].modify_owner.speed = self;
@@ -43,7 +43,7 @@ end
 I won't explain what the code does, it's just to show how to define a new effect. Also every new effect needs to be added in the table `minebase.effects.list` and not in `minebase.m.effects`.
 
 ## Add effects to player
-```lua
+```Lua
 --Add effect to a specified player, also handles the HUD
 --@param player The player to apply the effect (userdata)
 --@param effect The effect to use (from the table: #minebase.m.effects or #minebase.effects.list) (table)
@@ -53,7 +53,7 @@ minebase.m.addEffectToPlayer(player, effect, seconds, amplifier)
 ```
 
 ## Remove effects from player
-```lua
+```Lua
 --Remove effect from a specified player, also handles the HUD
 --@param player The player to remove the effect (userdata)
 --@param effect The effect to remove (from the table: #minebase.m.effects or #minebase.effects.list) (table)
